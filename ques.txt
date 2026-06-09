@@ -1,0 +1,259 @@
+Why Deployment instead of Pod?
+Why Service instead of directly accessing Pod?
+What happens if the Pod crashes?
+Why NodePort works in Kind?
+
+What problem does this AI Ops Copilot solve?
+Why did you choose MCP instead of calling Kubernetes APIs directly from the backend?
+Explain the complete architecture of your project.
+What is the role of LangGraph in your project?
+What is the role of Groq in your project?
+What is the role of FastAPI?
+What is the role of MCP?
+Why did you separate MCP into a different service?
+How does a user query travel through the system?
+Explain the end-to-end flow for "Show all deployments".
+What are the advantages of this architecture?
+How would this architecture scale in production?
+
+Docker
+
+What is Docker?
+Why did you containerize the backend?
+Why did you containerize the MCP server separately?
+What is a Docker image?
+What is a Docker container?
+Difference between image and container?
+Explain your backend Dockerfile.
+Explain your MCP Dockerfile.
+What is the purpose of EXPOSE?
+What is the purpose of CMD?
+What is the purpose of ENTRYPOINT?
+What is a Docker layer?
+How does Docker caching work?
+How do you build a Docker image?
+How do you run a Docker container?
+How do you inspect container logs?
+How do you enter a running container?
+Difference between COPY and ADD?
+What is a multi-stage build?
+Why use slim Python images?
+
+Kubernetes Basics
+
+What is Kubernetes?
+Why did you use Kubernetes?
+What problems does Kubernetes solve
+What is a Kubernetes cluster?
+What are the components of Kubernetes?
+What is the Control Plane?
+What is a Worker Node?
+What is kube-apiserver?
+What is etcd?
+What is kube-scheduler?
+What is kube-controller-manager?
+What is kubelet?
+What is kube-proxy?
+How does Kubernetes maintain desired state?
+
+Pods
+What is a Pod?
+Why is Pod the smallest deployable unit?
+How many containers can run in a Pod?
+Why are Pods ephemeral?
+How do Pods communicate?
+How do containers inside a Pod communicate?
+How did your MCP Pod communicate with Kubernetes?
+How do you list Pods using Python?
+How do you get Pod logs?
+How do you get Pod status?
+How do you get Pod IP?
+
+Deployments
+
+What is a Deployment?
+Why use Deployments instead of Pods directly?
+How does a Deployment maintain desired state?
+What is a ReplicaSet?
+How does ReplicaSet work?
+What happens if a Pod crashes?
+What is a rolling update?
+What is a rollback?
+How do you scale a Deployment?
+How did you deploy your backend?
+How did you deploy your MCP server?
+
+Services
+
+What is a Service?
+Why are Services needed
+What problem does a Service solve?
+Difference between Pod IP and Service IP?
+What is ClusterIP?
+What is NodePort
+What is LoadBalancer?
+What Service types did you use?
+Why was MCP exposed as ClusterIP?
+Why was Backend exposed as NodePort?
+How did backend reach MCP?
+How does Kubernetes service discovery work?
+What is DNS in Kubernetes?
+How did backend resolve mcp-service?
+
+RBAC
+
+What is RBAC?
+Why did MCP fail initially?
+Why did you create a Service Account?
+What is a Role?
+What is a RoleBinding?
+Difference between Role and ClusterRole?
+Difference between RoleBinding and ClusterRoleBinding?
+Why should we avoid running as default ServiceAccount?
+How did you grant Pod listing permissions?
+How do you troubleshoot RBAC errors?
+Kubernetes Python Client
+Why did you use the Kubernetes Python Client?
+How does the Kubernetes Python Client authenticate inside a Pod?
+What is in-cluster configuration?
+What is kubeconfig?
+Difference between load_incluster_config() and load_kube_config()?
+How did you fetch Pods?
+How did you fetch Nodes?
+How did you fetch Deployments?
+How did you fetch Logs?
+
+MCP
+
+What is MCP?
+What problem does MCP solve?
+Why use MCP instead of REST APIs?
+Explain MCP architecture.
+What is a MCP Server?
+What is a MCP Client?
+How does tool registration work?
+How are tools discovered?
+How does tool invocation happen?
+How does MCP communicate over HTTP?
+Difference between stdio transport and streamable-http transport?
+Why did you choose streamable-http?
+How did your backend connect to MCP?
+What happens when MCP is unavailable?
+How would you secure MCP?
+How would you scale MCP?
+
+FastMCP
+
+What is FastMCP?
+Why did you choose FastMCP?
+How do you register tools in FastMCP?
+How are tool arguments validated?
+How did you expose FastMCP over HTTP?
+How do you debug FastMCP?
+
+What is LangChain?
+
+Why did you use LangChain?
+
+What is a Tool in LangChain?
+
+How did you convert MCP tools into LangChain tools?
+
+What is bind_tools()?
+
+How does tool calling work?
+
+How does LangChain know which tool to use?
+
+What is tool metadata?
+
+LangGraph
+
+What is LangGraph?
+
+Why did you use LangGraph instead of only LangChain?
+
+What is a StateGraph?
+
+What is a Node?
+
+What is State?
+
+How does data move between nodes?
+
+Explain your graph structure.
+
+Explain Agent Node.
+
+Explain Tool Node.
+
+Explain Summary Node.
+
+How does the graph start?
+
+How does the graph end?
+
+How does LangGraph execute nodes?
+
+What is a conditional edge?
+
+Why are conditional edges useful?
+
+How would you implement multi-step reasoning?
+
+How would you implement memory?
+
+How would you implement retries?
+
+Agent Questions
+
+What is an AI Agent?
+
+How is your agent different from a chatbot?
+
+How does the agent decide which tool to call?
+
+How does the agent handle deployment queries?
+
+How does the agent handle Kubernetes knowledge questions?
+
+What happens if the tool returns empty data?
+
+What happens if multiple tools are required?
+
+How would you implement autonomous troubleshooting?
+
+How would you implement root cause analysis?
+
+Networking
+
+How does backend reach MCP?
+
+How does MCP reach Kubernetes API Server?
+
+How does DNS resolution work in Kubernetes?
+
+What is kube-dns/CoreDNS?
+
+How do Pods communicate across nodes?
+
+What network plugin does Kind use?
+
+What is kindnet?
+
+Secrets
+
+Why should API keys not be hardcoded?
+
+How did you use .env locally?
+
+How did you use Kubernetes Secrets?
+
+How are Secrets mounted into Pods?
+
+Difference between ConfigMap and Secret?
+
+How would you rotate secrets?
+
+always portforward the mcp service when testing in local
+kubectl port-forward svc/mcp-service 8001:8001 

@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: mcp
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: mcp
+
+  template:
+    metadata:
+      labels:
+        app: mcp
+
+    spec:
+      serviceAccountName: mcp-service-account
+      containers:
+      - name: mcp
+        image: devops-mcp:v1
+
+
+        ports:
+        - containerPort: 8001

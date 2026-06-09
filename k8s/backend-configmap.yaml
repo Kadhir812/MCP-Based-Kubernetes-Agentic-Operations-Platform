@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: backend-config
+data:
+  GROQ_MODEL: llama-3.3-70b-versatile
+  MCP_URL: http://mcp-service:8001/mcp

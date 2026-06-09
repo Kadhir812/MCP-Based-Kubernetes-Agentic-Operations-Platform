@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+requests
+fastmcp
+groq
+python-dotenv
+
+langgraph
+langchain
+langchain-core
+langchain-groq

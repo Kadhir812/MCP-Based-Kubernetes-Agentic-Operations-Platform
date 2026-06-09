@@ -1,0 +1,2 @@
+fastmcp-slim[server]
+kubernetes
